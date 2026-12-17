@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#117AB4">
+<meta name="description" content="REHAVID NEXO · Experiencia digital con seguimiento centralizado de avances por colaborador.">
+<title>REHAVID NEXO | Aprendizaje que nos conecta</title>
+<style>
+:root{
+  --purple:#0F78B7;--purple2:#0B5F92;--green:#18A0D7;--blue:#117AB4;
+  --ink:#17324a;--muted:#5d6f7f;--line:#dbe6ef;--bg:#f4f8fb;--white:#fff;
+  --shadow:0 18px 42px rgba(17,103,156,.12);--radius:22px;
+  --accent:#117AB4;--accent2:#18A0D7;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+a{color:inherit}
+svg{flex-shrink:0}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #7bc9ee;outline-offset:3px}
+
+/* Topbar */
+.topbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;box-shadow:0 3px 16px rgba(17,103,156,.08)}
+.topbar-inner{height:80px;max-width:1272px;padding:0 30px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand-set{display:flex;align-items:center;gap:14px;min-width:0}
+.brand-mark{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex-shrink:0}
+.brand-nexo{font-weight:900;font-size:21px;letter-spacing:-1.1px;color:var(--purple)}
+.brand-nexo small{display:block;color:#6d8192;font-size:9px;font-weight:800;letter-spacing:1.1px;margin-top:-3px}
+.user-chip{display:flex;align-items:center;gap:10px;background:#ecf6fb;padding:8px 14px;border-radius:30px;font-size:12px;font-weight:700;color:var(--purple2)}
+.user-chip .role{background:#117AB4;color:#fff;font-size:10px;padding:3px 8px;border-radius:20px;font-weight:800}
+.navlinks{display:flex;align-items:center;gap:18px}
+.navlinks button{background:none;border:0;color:#657086;font-size:13px;font-weight:700;padding:8px 2px}
+.navlinks button:hover{color:var(--purple)}
+
+/* Layout */
+.page{max-width:1272px;margin:auto;padding:28px 30px 60px}
+.eyebrow{font-size:11px;text-transform:uppercase;font-weight:900;letter-spacing:2px}
+.btn{appearance:none;border:0;background:var(--purple);color:#fff;padding:13px 20px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:800;border-radius:12px;text-decoration:none;transition:.18s ease;box-shadow:0 8px 20px rgba(17,122,180,.18)}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 13px 30px rgba(17,122,180,.25)}
+.btn.green{background:var(--green)}
+.btn.secondary{background:#fff;color:var(--purple);border:1px solid #d9d7f0;box-shadow:none}
+.btn.ghost{background:transparent;color:#59627f;box-shadow:none}
+.btn.sm{padding:9px 14px;font-size:12px}
+.btn.danger{background:#c44545}
+.muted{color:var(--muted)}
+
+/* Login */
+.login-wrap{min-height:calc(100vh - 80px);display:flex;align-items:center;justify-content:center;padding:30px 20px}
+.login-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:40px 42px;width:100%;max-width:440px;box-shadow:var(--shadow)}
+.login-card h1{font-size:28px;letter-spacing:-1.2px;margin:0 0 8px}
+.login-card .lead{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 28px}
+.tabs{display:flex;gap:6px;margin-bottom:24px;background:#f0f5f9;padding:5px;border-radius:12px}
+.tabs button{flex:1;border:0;background:transparent;padding:11px;border-radius:9px;font-size:13px;font-weight:750;color:#6a7589}
+.tabs button.active{background:#fff;color:var(--purple);box-shadow:0 2px 8px rgba(17,103,156,.1)}
+.field{display:block;margin:0 0 16px}
+.field span{font-size:11px;font-weight:850;color:#535d75;display:block;margin-bottom:7px}
+.field input,.field select{width:100%;border:1px solid #dce1ec;background:#fbfcfe;border-radius:10px;padding:12px 14px;font-size:13px;color:#26304c}
+.field input:focus,.field select:focus{border-color:#117AB4;outline:3px solid rgba(17,122,180,.12)}
+.login-actions{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.login-hint{font-size:11px;color:#8a91a4;text-align:center;margin-top:18px;line-height:1.5}
+.error-msg{background:#fff5f5;border:1px solid #f0c4c4;color:#a33;padding:11px 14px;border-radius:10px;font-size:12px;margin-bottom:16px;display:none}
+.error-msg.show{display:block}
+
+/* Admin */
+.admin-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.admin-header h1{font-size:28px;letter-spacing:-1.2px;margin:0}
+.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+.stat-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.stat-card b{display:block;font-size:26px;letter-spacing:-1px;color:var(--purple)}
+.stat-card span{font-size:11px;color:var(--muted);font-weight:700}
+.table-wrap{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(28,26,86,.04)}
+.table-wrap table{width:100%;border-collapse:collapse;font-size:13px}
+.table-wrap th{text-align:left;padding:14px 16px;background:#f5f9fc;font-size:11px;font-weight:850;color:#5d6f7f;letter-spacing:.4px;border-bottom:1px solid var(--line)}
+.table-wrap td{padding:14px 16px;border-bottom:1px solid #eef2f7;vertical-align:middle}
+.table-wrap tr:last-child td{border-bottom:0}
+.table-wrap tr:hover td{background:#fafcfe}
+.progress-mini{display:flex;gap:4px;align-items:center}
+.progress-mini i{width:9px;height:9px;border-radius:50%;background:#d6e3ee}
+.progress-mini i.done{background:#18A0D7}
+.progress-mini i.passed{background:#0b8750}
+.badge{display:inline-block;padding:4px 9px;border-radius:20px;font-size:10px;font-weight:800}
+.badge.ok{background:#ebfbf1;color:#0b8750}
+.badge.prog{background:#eef6fb;color:#0B5F92}
+.badge.none{background:#f2f4f7;color:#7a8499}
+.user-detail{margin-top:8px;font-size:11px;color:#7a8499}
+.search-row{display:flex;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.search-row input{flex:1;min-width:200px;border:1px solid #dce1ec;background:#fff;border-radius:10px;padding:11px 14px;font-size:13px}
+
+/* Hero & routes */
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:380px;background:radial-gradient(circle at 83% 11%,rgba(24,160,215,.58),transparent 37%),linear-gradient(118deg,#0a4f7a 1%,#0f78b7 60%,#189fd5 100%);border-radius:24px;color:#fff;display:grid;grid-template-columns:1.05fr .95fr;gap:12px;align-items:center;padding:50px 55px;box-shadow:0 25px 45px rgba(45,32,136,.13)}
+.hero h1{font-size:clamp(36px,4vw,58px);letter-spacing:-2.8px;line-height:1.05;margin:0 0 18px;font-weight:870}
+.hero h1 span{color:#75f1b6}
+.hero p{color:#e8f5fb;font-size:14px;line-height:1.7;margin:0 0 24px;max-width:480px}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:40px 0 20px}
+.section-heading h2{font-size:30px;letter-spacing:-1.3px;margin:0}
+.route-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.route-card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.2s;box-shadow:0 8px 25px rgba(28,26,86,.03);display:flex;flex-direction:column}
+.route-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card-main{padding:24px;display:flex;gap:16px;align-items:start}
+.card-visual{width:90px;min-width:90px;height:96px;background:linear-gradient(140deg,color-mix(in srgb,var(--accent) 14%,white),color-mix(in srgb,var(--accent2) 14%,white));display:flex;align-items:center;justify-content:center;border-radius:16px}
+.card-visual svg{width:48px;height:48px;color:var(--accent)}
+.route-card h3{font-size:19px;margin:0 0 6px}
+.route-card p{font-size:12.5px;line-height:1.55;color:var(--muted);margin:0}
+.card-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 24px 22px;padding-top:16px;border-top:1px solid #ececf3;margin-top:auto}
+.card-meta{display:flex;gap:12px;color:#81879a;font-size:11px;font-weight:700}
+.route-open{border:0;background:var(--accent);color:#fff;border-radius:11px;padding:11px 15px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:6px}
+.completion{background:#ebfbf1;color:#0b8750;padding:5px 9px;font-size:10px;font-weight:850;border-radius:30px}
+
+/* Module */
+.crumb{display:flex;align-items:center;gap:8px;color:#767f94;font-size:12px;font-weight:750;margin:0 0 20px}
+.crumb button{border:none;background:transparent;color:var(--purple);font-size:12px;font-weight:750}
+.module-head{background:linear-gradient(111deg,var(--accent) 0%,#0B5F92 100%);color:white;border-radius:22px;padding:28px 34px;display:flex;align-items:center;justify-content:space-between;gap:18px;position:relative;overflow:hidden}
+.module-head h1{margin:8px 0 8px;font-size:clamp(24px,2.8vw,36px);letter-spacing:-1.3px}
+.module-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;margin-top:22px;align-items:start}
+.sidebar{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 18px;position:sticky;top:100px}
+.side-label{color:#8b93a8;font-size:10px;letter-spacing:1.5px;font-weight:900;margin-bottom:16px}
+.sidebar .flowstep{width:100%;display:flex;align-items:center;gap:11px;padding:12px 8px;background:transparent;border:0;border-radius:10px;text-align:left;color:#798196;font-weight:750;font-size:12px}
+.sidebar .flowstep.current{color:var(--purple);background:#eef6fb}
+.sidebar .flowstep.done{color:#087950}
+.step-circle{width:28px;height:28px;min-width:28px;display:grid;place-items:center;border-radius:100%;background:#eef0f7;color:#7c8298;font-weight:850;font-size:11px}
+.flowstep.current .step-circle{background:var(--purple);color:#fff}
+.flowstep.done .step-circle{background:#e5f8ee;color:#00945b}
+.side-pbar{width:100%;height:7px;border-radius:10px;background:#ebeef5;overflow:hidden;margin:18px 0 8px}
+.side-pbar b{height:100%;border-radius:10px;background:linear-gradient(90deg,#0F78B7,#18A0D7);display:block}
+.mission{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 30px;min-height:420px;box-shadow:0 9px 24px rgba(23,21,71,.02)}
+.mission h2{font-size:clamp(22px,2.4vw,32px);letter-spacing:-1.1px;margin:12px 0 10px}
+.mission .intro{font-size:13.5px;line-height:1.7;color:#647086;margin:0 0 22px}
+.concept-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+.concept{display:flex;flex-direction:column;text-align:left;min-height:210px;background:#fafafe;padding:16px;border:1px solid #e8e8f4;border-radius:14px;transition:.15s;cursor:pointer}
+.concept:hover{border-color:#b6ade5}
+.concept.seen{background:#f4fdf8;border-color:#bcebd3}
+.concept h3{font-size:15px;margin:10px 0 6px}
+.concept p{font-size:12px;line-height:1.55;color:#657087;margin:0}
+.info-strip{display:flex;gap:10px;border:1px solid #d7e9e2;background:#f2fcf7;padding:13px 15px;border-radius:11px;color:#3e6756;font-size:12px;line-height:1.6}
+.mission-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:24px;padding-top:18px;border-top:1px solid #eceef6}
+.case-card{background:linear-gradient(135deg,#f2f8fb,#edf8fd);border:1px solid #d6e8f2;border-radius:15px;padding:22px;margin:20px 0}
+.case-card span{color:var(--accent);font-size:10px;letter-spacing:1.6px;font-weight:900}
+.case-card p{font-size:15px;line-height:1.65;font-weight:600;margin:10px 0 0}
+.choice-list{display:grid;gap:10px;margin:16px 0}
+.choice{width:100%;text-align:left;padding:16px;border:1px solid #e0e4ef;border-radius:13px;background:#fff;display:flex;gap:12px;align-items:flex-start}
+.choice.selected{border-color:var(--purple);background:#eef6fb}
+.choice.correct{border-color:#23af77;background:#f0fbf5}
+.choice.wrong{border-color:#e7a7ac;background:#fff6f6}
+.choice-bubble{width:26px;height:26px;min-width:26px;border-radius:8px;background:#f0eff8;display:grid;place-items:center;font-size:11px;font-weight:900;color:#77728e}
+.feedback{margin:14px 0;padding:15px 17px;border-radius:11px;border:1px solid #f0d6ac;background:#fffbf2;color:#6b5736;font-size:12.5px;line-height:1.65}
+.feedback.good{background:#f0fbf6;border-color:#b7e8d3;color:#23674c}
+.reflection{width:100%;min-height:140px;resize:vertical;border:1px solid #dbe0ec;border-radius:13px;background:#fbfcff;padding:15px;line-height:1.6}
+.quiz-list{display:grid;gap:14px}
+.quiz-item{border:1px solid var(--line);background:#fbfcff;padding:18px;border-radius:14px}
+.quiz-item h3{font-size:13.5px;line-height:1.55;margin:0 0 12px}
+.quiz-options{display:grid;gap:7px}
+.quiz-opt{border:1px solid #e2e5ee;border-radius:9px;background:#fff;padding:12px 13px;text-align:left;color:#525d74;display:flex;align-items:center;gap:10px;font-size:12px;font-weight:650}
+.quiz-opt.selected{border-color:#117AB4;background:#eef6fb}
+.quiz-opt.correct{border-color:#19ab73;background:#effcf5}
+.quiz-opt.incorrect{border-color:#dfa8a8;background:#fff5f5}
+.radio-dot{border:1px solid #b8bed0;border-radius:100%;height:16px;width:16px;min-width:16px}
+.quiz-opt.selected .radio-dot::after{content:"";background:#117AB4;width:8px;height:8px;border-radius:100%;display:block;margin:3px auto}
+.quiz-result{display:flex;gap:18px;align-items:center;margin:20px 0;padding:18px;background:#fff4f2;border:1px solid #efcfcb;border-radius:14px}
+.quiz-result.passed{background:#effcf5;border-color:#bee9d2}
+.result-big{font-size:30px;font-weight:900}
+.certgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:20px}
+.certificate-display{background:#eef0f6;border:1px solid #e4e8f0;border-radius:14px;padding:12px}
+.certificate-display canvas{display:block;width:100%;height:auto;background:#fff;border-radius:4px}
+.cert-side{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.score-pills{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.score-pills span{background:#f2f4fb;color:#655c9b;font-size:11px;padding:7px 9px;border-radius:8px;font-weight:800}
+.completed-banner{display:flex;align-items:center;gap:12px;background:#f1fbf5;border:1px solid #bee7d0;border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.footer{padding:20px 0 0;margin-top:40px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:11px;color:#8a91a4}
+
+@media(max-width:980px){
+  .admin-stats{grid-template-columns:repeat(2,1fr)}
+  .module-layout{grid-template-columns:1fr}
+  .sidebar{position:static}
+  .concept-grid{grid-template-columns:1fr}
+  .route-grid{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr;padding:36px 28px}
+  .certgrid{grid-template-columns:1fr}
+  .table-wrap{overflow-x:auto}
+}
+@media(max-width:600px){
+  .topbar-inner{padding:0 14px;height:68px}
+  .page{padding:16px 14px 40px}
+  .login-card{padding:28px 22px}
+  .admin-stats{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+
+/* ========== CONFIG ========== */
+const APP_KEY = 'rehavid-nexo-v2';
+const USERS_KEY = 'rehavid-nexo-users-v2';
+const SESSION_KEY = 'rehavid-nexo-session-v2';
+const ADMIN_EMAIL = 'sgsst@enfeter.com.co';
+const ADMIN_PASS = 'Enfeter2026*';
+
+/* ========== DATA ========== */
+const COURSES = [{"id":"comunicacion","num":"01","title":"Comunicación asertiva y escucha activa","short":"Conversaciones que construyen","category":"Convivencia y relaciones","accent":"#117AB4","accent2":"#18A0D7","icon":"message","desc":"Aprende a expresar necesidades con claridad y a escuchar para comprender antes de responder.","outcomes":["Diferenciar hechos e interpretaciones","Escuchar, validar y confirmar el mensaje","Formular solicitudes claras y respetuosas"],"quote":"Una conversación efectiva no busca ganar: busca comprender y avanzar.","duration":"15–20 min","lessonTitle":"Tres movimientos para conversar mejor","lessonIntro":"La comunicación asertiva combina claridad, respeto y escucha. Practica estas tres herramientas antes de responder en una situación difícil.","lessons":[{"title":"Describe sin juzgar","label":"HECHOS, NO ETIQUETAS","text":"Habla de lo observable: “El informe llegó después de la hora acordada”, en vez de “Nunca eres responsable”. Evita los absolutos “siempre” y “nunca”.","try":"Una descripción específica reduce la defensividad."},{"title":"Escucha y confirma","label":"PARAFRASEA Y PREGUNTA","text":"Deja terminar, pregunta por lo que falta y verifica: “Si te entendí bien, el cambio afecta el cierre de hoy. ¿Es así?”. Escuchar no implica estar de acuerdo.","try":"Confirmar evita malentendidos y permite detectar necesidades."},{"title":"Pide y acuerda","label":"PETICIONES CONCRETAS","text":"Expresa el impacto y una solicitud viable: “Cuando el cambio llega tarde, no alcanzo a validar. ¿Podemos definir una hora límite para avisar?”.","try":"Una conversación útil termina con responsables y próximos pasos."}],"scenario":{"eyebrow":"EL CAMBIO DE ÚLTIMA HORA","context":"Un compañero modifica un archivo compartido sin avisarte. Ya lo habías enviado a revisión y ahora debes rehacer parte del trabajo. Lo encuentras al finalizar la jornada.","question":"¿Cuál respuesta combina asertividad y escucha activa?","choices":[{"text":"“Siempre haces lo mismo. Mejor no vuelvas a tocar mis archivos”.","correct":false,"feedback":"Generaliza y culpa. Probablemente generará una reacción defensiva, no un acuerdo."},{"text":"“Vi que cambió la versión después del envío y tuve que rehacer la revisión. ¿Qué pasó? ¿Podemos acordar cómo avisar los cambios?”.","correct":true,"feedback":"Correcto. Describe el hecho, explica el impacto, indaga la perspectiva y propone un acuerdo verificable."},{"text":"No decir nada, arreglar el archivo y evitar trabajar con esa persona.","correct":false,"feedback":"Evita el conflicto inmediato, pero no resuelve el problema de fondo ni protege el trabajo futuro."}],"takeaway":"La asertividad describe hechos, expresa impacto y busca acuerdos concretos."},"reflection":{"title":"Llévalo a tu día a día","prompt":"Piensa en una situación reciente donde la comunicación pudo haber sido más clara. ¿Qué harías distinto la próxima vez usando los tres movimientos?","example":"“La próxima vez que un cambio llegue tarde, voy a describir el impacto y proponer una hora límite de aviso.”","placeholder":"Escribe tu compromiso de acción (mínimo 18 caracteres)…"},"quiz":[{"q":"¿Qué caracteriza una descripción asertiva de un problema?","options":["Usar generalizaciones como “siempre” o “nunca”","Hablar de lo observable y concreto","Etiquetar la intención de la otra persona"],"correct":1,"why":"Hablar de hechos observables reduce la defensividad y abre la conversación."},{"q":"Al escuchar, lo más útil es…","options":["Preparar la respuesta mientras habla el otro","Dejar terminar, parafrasear y confirmar","Cambiar de tema si aparece tensión"],"correct":1,"why":"Confirmar lo escuchado evita malentendidos y muestra respeto."},{"q":"Una petición efectiva suele incluir…","options":["Una crítica general al comportamiento","El impacto y una solicitud concreta","Una amenaza de consecuencias"],"correct":1,"why":"Impacto + solicitud viable facilita acuerdos claros."},{"q":"El objetivo principal de una conversación asertiva es…","options":["Imponer el punto de vista propio","Comprender y avanzar hacia un acuerdo","Evitar cualquier desacuerdo"],"correct":1,"why":"No se trata de ganar, sino de comprender y encontrar caminos viables."},{"q":"Si el otro se pone a la defensiva, una buena respuesta es…","options":["Subir el tono para que se calme","Volver a los hechos y preguntar su perspectiva","Insistir en que está equivocado"],"correct":1,"why":"Regresar a lo concreto y preguntar reduce la escalada."}]},
+{"id":"ira","num":"02","title":"Gestión de la ira y autorregulación","short":"Pausar antes de reaccionar","category":"Inteligencia emocional","accent":"#0B5F92","accent2":"#18A0D7","icon":"brain","desc":"Reconoce las señales de la ira y practica pausas que te permiten responder en lugar de reaccionar.","outcomes":["Identificar señales físicas y mentales de la ira","Aplicar pausas cortas antes de responder","Elegir respuestas que protejan la relación y el objetivo"],"quote":"La ira avisa; la respuesta es una decisión.","duration":"15–20 min","lessonTitle":"Tres pasos para recuperar el control","lessonIntro":"La ira es una señal, no una orden. Estos tres movimientos te ayudan a no actuar en automático.","lessons":[{"title":"Detecta la señal","label":"CUERPO Y MENTE","text":"Nota tensión en mandíbula, calor, ritmo cardíaco acelerado o pensamientos absolutos (“esto es imperdonable”). Nombrar la emoción ya reduce su intensidad.","try":"“Estoy notando ira. Voy a tomarme 30 segundos.”"},{"title":"Crea espacio","label":"PAUSA BREVE","text":"Respira de forma lenta (4 segundos inhala, 6 exhala) o pide un momento. No es huir: es ganar claridad.","try":"Una pausa de 60–90 segundos suele ser suficiente para elegir mejor."},{"title":"Elige la respuesta","label":"OBJETIVO PRIMERO","text":"Pregúntate: ¿qué quiero lograr realmente? ¿Qué respuesta me acerca a eso sin dañar la relación?","try":"Hablar del problema concreto suele ser más útil que atacar a la persona."}],"scenario":{"eyebrow":"EL COMENTARIO EN LA REUNIÓN","context":"En una reunión, un compañero interrumpe tu intervención y minimiza tu propuesta delante del equipo. Sientes que la cara se te calienta y quieres responder de inmediato.","question":"¿Qué acción te acerca más a una respuesta regulada y útil?","choices":[{"text":"Responder de inmediato con el mismo tono para que no se note debilidad.","correct":false,"feedback":"Escalar en el momento suele empeorar el clima y dificulta el objetivo de la reunión."},{"text":"Tomar una pausa breve (respirar o pedir un momento) y luego retomar con hechos y una solicitud clara.","correct":true,"feedback":"Correcto. La pausa te da margen para elegir una respuesta que proteja el mensaje y la relación."},{"text":"Quedarte en silencio el resto de la reunión y hablar después con otras personas.","correct":false,"feedback":"Evitar el tema puede acumular resentimiento y no resuelve el patrón de interrupciones."}],"takeaway":"La pausa no es debilidad: es la condición para responder con claridad."},"reflection":{"title":"Tu plan de pausa personal","prompt":"Describe una situación en la que sueles reaccionar con intensidad. ¿Qué señal física o mental te avisa y qué pausa concreta vas a practicar?","example":"“Cuando siento la mandíbula tensa, voy a respirar 4-6 tres veces antes de hablar.”","placeholder":"Escribe tu plan de pausa (mínimo 18 caracteres)…"},"quiz":[{"q":"La ira, en este enfoque, se entiende principalmente como…","options":["Una orden que debe expresarse de inmediato","Una señal que puede informarnos","Algo que debe eliminarse por completo"],"correct":1,"why":"La ira informa; la respuesta sigue siendo una elección."},{"q":"Una pausa útil suele durar…","options":["Varias horas hasta “olvidar”","Entre 30 segundos y un par de minutos","Hasta que la otra persona se disculpe"],"correct":1,"why":"Pausas breves y deliberadas suelen ser suficientes para recuperar claridad."},{"q":"Nombrar la emoción (“estoy notando ira”) sirve para…","options":["Debilitar tu posición","Reducir un poco la intensidad y ganar distancia","Evitar cualquier acción posterior"],"correct":1,"why":"El etiquetado emocional ayuda a no actuar en automático."},{"q":"Antes de responder, una pregunta útil es…","options":["¿Cómo hago que la otra persona se sienta mal?","¿Qué quiero lograr realmente con esta respuesta?","¿Quién tiene la culpa de esto?"],"correct":1,"why":"El objetivo orienta una respuesta más constructiva."},{"q":"Si decides hablar después de la pausa, conviene…","options":["Generalizar el comportamiento del otro","Describir el hecho concreto y el impacto","Evitar cualquier solicitud"],"correct":1,"why":"Hechos + impacto facilitan una conversación más clara."}]},
+{"id":"colaboracion","num":"03","title":"Colaboración y trabajo en equipo","short":"Construir con otros","category":"Convivencia y relaciones","accent":"#117AB4","accent2":"#0B5F92","icon":"users","desc":"Fortalece la capacidad de coordinar, compartir responsabilidad y resolver diferencias sin perder el objetivo común.","outcomes":["Clarificar roles y expectativas","Manejar desacuerdos de forma constructiva","Cerrar acuerdos con responsables y plazos"],"quote":"Colaborar no es coincidir siempre: es avanzar juntos con claridad.","duration":"15–20 min","lessonTitle":"Tres prácticas de colaboración real","lessonIntro":"La colaboración se construye con claridad, respeto a las diferencias y acuerdos verificables.","lessons":[{"title":"Alinea expectativas","label":"QUÉ, QUIÉN Y CUÁNDO","text":"Antes de avanzar, asegúrate de que todos entienden el objetivo, los criterios de éxito y quién hace qué. Las ambigüedades generan retrabajo.","try":"Una pregunta simple: “¿Qué consideramos listo en este entregable?”"},{"title":"Diferencias productivas","label":"DESACUERDO ÚTIL","text":"Las visiones distintas no son el problema; el problema es no hablarlas. Escucha el interés detrás de la posición y busca opciones que cumplan ambos.","try":"“Entiendo que priorizas X. Yo necesito Y. ¿Qué opciones tenemos?”"},{"title":"Cierra con responsables","label":"ACUERDOS VERIFICABLES","text":"Un acuerdo útil deja claro quién hace qué, para cuándo y cómo se revisará. Sin esto, las buenas intenciones se diluyen.","try":"Anota los compromisos al final de la reunión."}],"scenario":{"eyebrow":"EL ENTREGABLE COMPARTIDO","context":"Tu equipo tiene un entregable conjunto. Cada persona ha avanzado por su lado, pero al juntar las partes aparecen inconsistencias y no hay un responsable claro de la integración final.","question":"¿Qué acción fortalece más la colaboración en este momento?","choices":[{"text":"Asumir tú solo la integración para “no perder tiempo” discutiendo.","correct":false,"feedback":"Puede resolver el corto plazo, pero debilita la responsabilidad compartida y el aprendizaje del equipo."},{"text":"Convocar una revisión breve, alinear criterios de “listo” y definir quién integra y quién revisa.","correct":true,"feedback":"Correcto. Clarifica expectativas, reparte roles y deja un camino verificable."},{"text":"Esperar a que alguien más tome la iniciativa y señalar después las fallas.","correct":false,"feedback":"Pospone el problema y suele generar más fricción cuando aparecen los resultados."}],"takeaway":"La colaboración se sostiene con claridad de roles y acuerdos explícitos."},"reflection":{"title":"Tu próximo acuerdo de equipo","prompt":"Elige un trabajo compartido actual. ¿Qué expectativa o rol falta por aclarar y cómo lo vas a plantear?","example":"“Voy a proponer que definamos quién consolida la versión final y en qué fecha revisamos juntos.”","placeholder":"Escribe tu acción concreta (mínimo 18 caracteres)…"},"quiz":[{"q":"Una de las causas frecuentes de retrabajo en equipo es…","options":["Tener demasiadas reuniones","Expectativas y criterios de “listo” poco claros","Trabajar con personas diferentes"],"correct":1,"why":"La ambigüedad sobre el resultado esperado genera inconsistencias."},{"q":"Ante un desacuerdo de enfoque, lo más útil suele ser…","options":["Imponer la opción de quien tiene más jerarquía","Explorar el interés detrás de cada posición","Evitar el tema para no generar conflicto"],"correct":1,"why":"Entender el interés permite buscar opciones que cumplan ambos."},{"q":"Un acuerdo de colaboración sólido incluye…","options":["Solo buenas intenciones generales","Responsables, plazos y forma de revisión","La promesa de que no habrá cambios"],"correct":1,"why":"Sin responsables y seguimiento, los acuerdos se diluyen."},{"q":"Clarificar roles al inicio ayuda principalmente a…","options":["Reducir la autonomía del equipo","Evitar solapamientos y huecos de responsabilidad","Acelerar la toma de decisiones unilaterales"],"correct":1,"why":"Roles claros disminuyen confusión y retrabajo."},{"q":"Si un acuerdo no está funcionando, lo adecuado es…","options":["Ocultar las dificultades","Revisar evidencias y ajustar con el equipo","Culpar a la última persona que opinó"],"correct":1,"why":"La mejora continua requiere evaluación y ajustes compartidos."}]},
+{"id":"bienestar","num":"04","title":"Autocuidado y límites saludables","short":"Cuidar para sostener","category":"Bienestar","accent":"#0B5F92","accent2":"#18A0D7","icon":"heart","desc":"Reconoce señales de sobrecarga y practica límites que protegen tu energía sin dejar de aportar al equipo.","outcomes":["Identificar señales de agotamiento","Comunicar límites de forma clara y respetuosa","Priorizar acciones de cuidado sostenibles"],"quote":"Cuidarse no es egoísmo: es la base para sostener el trabajo y las relaciones.","duration":"15–20 min","lessonTitle":"Tres prácticas de cuidado realista","lessonIntro":"El autocuidado no es un lujo ocasional. Son hábitos y límites que se pueden practicar en el día a día.","lessons":[{"title":"Lee las señales","label":"CUERPO Y RENDIMIENTO","text":"Irritabilidad, dificultad para concentrarte, sueño irregular o sensación de “no dar abasto” son avisos. No esperes a llegar al límite.","try":"Haz un chequeo semanal: ¿qué me está costando más de lo habitual?"},{"title":"Límites claros","label":"DECIR NO CON RESPETO","text":"Un límite no es rechazo a la persona: es protección de la capacidad. Explica el motivo breve y, si puedes, ofrece una alternativa.","try":"“Esta semana no puedo sumar ese entregable. Puedo revisarlo el martes o apoyar con X.”"},{"title":"Micro-hábitos","label":"CUIDADO SOSTENIBLE","text":"No hace falta un retiro de una semana. Pausas reales, sueño, movimiento y desconexión de pantallas en horarios definidos ya suman.","try":"Elige una micro-acción de 10 minutos que puedas sostener esta semana."}],"scenario":{"eyebrow":"LA SOLICITUD EXTRA","context":"Ya tienes la carga completa de la semana. Te piden un apoyo adicional “urgente” que no estaba planeado. Si aceptas, sabes que vas a trabajar fuera de horario otra vez.","question":"¿Qué respuesta protege mejor tu capacidad y la claridad del equipo?","choices":[{"text":"Aceptar de inmediato para no quedar mal, aunque sepas que te desborda.","correct":false,"feedback":"Puede generar más sobrecarga y, a mediano plazo, afecta la calidad y el clima."},{"text":"Explicar tu carga actual, indicar qué sí puedes hacer y proponer una alternativa o fecha realista.","correct":true,"feedback":"Correcto. Comunicas el límite con respeto y ofreces un camino viable."},{"text":"Ignorar el mensaje y esperar que otra persona lo resuelva.","correct":false,"feedback":"Evita el conflicto corto, pero genera incertidumbre y puede dañar la coordinación."}],"takeaway":"Un límite claro protege tu energía y da información útil al equipo."},"reflection":{"title":"Tu límite de esta semana","prompt":"Identifica una situación donde sueles sobrecargarte. ¿Qué límite concreto vas a comunicar y de qué forma?","example":"“Voy a indicar que después de las 6 pm no reviso mensajes no urgentes, y propondré horarios de respuesta.”","placeholder":"Escribe tu límite y cómo lo comunicarás (mínimo 18 caracteres)…"},"quiz":[{"q":"Las señales de sobrecarga suelen aparecer…","options":["Solo cuando ya hay un diagnóstico médico","En el cuerpo, el ánimo y el rendimiento","Únicamente en personas con poca capacidad"],"correct":1,"why":"Irritabilidad, fatiga y baja concentración son avisos tempranos."},{"q":"Comunicar un límite de forma saludable implica…","options":["Justificarse extensamente y pedir perdón","Ser claro, breve y, si es posible, ofrecer alternativa","Rechazar sin explicación"],"correct":1,"why":"Claridad + respeto + alternativa facilita la coordinación."},{"q":"El autocuidado sostenible se acerca más a…","options":["Grandes cambios esporádicos","Micro-hábitos que se pueden mantener","Ignorar las demandas del trabajo"],"correct":1,"why":"Acciones pequeñas y consistentes son más realistas."},{"q":"Aceptar siempre lo extra “para no quedar mal” suele…","options":["Mejorar la calidad del trabajo a largo plazo","Aumentar el riesgo de agotamiento y errores","Garantizar el reconocimiento del equipo"],"correct":1,"why":"La sobrecarga crónica afecta rendimiento y relaciones."},{"q":"Un límite bien planteado…","options":["Es un rechazo a la persona","Protege la capacidad y da información al equipo","Debe evitarse en contextos laborales"],"correct":1,"why":"Los límites claros sostienen el aporte a largo plazo."}]}];
+
+const SVG_PATHS = {
+  arrow:'<path d="M5 12h14m-6-6 6 6-6 6"/>',
+  back:'<path d="M19 12H5m6 6-6-6 6-6"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  'check-circle':'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+  message:'<path d="M20 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.95L3 20l1.04-4.31A8.5 8.5 0 1 1 20 11.5Z"/><path d="M7.7 11h8.6m-8.6 3.5h5.1"/>',
+  brain:'<path d="M12 5a3.5 3.5 0 0 1 3.5 3.5v.5a3 3 0 0 1 2.5 3 3 3 0 0 1-1 2.2V15a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3v-.8A3 3 0 0 1 6 11.5 3 3 0 0 1 8.5 9V8.5A3.5 3.5 0 0 1 12 5Z"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/>',
+  award:'<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
+  download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+  spark:'<path d="m12 3-1.9 5.8H4l4.9 3.6L7 18l5-3.6L17 18l-1.9-5.6L20 8.8h-6.1Z"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/>',
+  play:'<path d="M8 5v14l11-7z"/>',
+  pause:'<path d="M8 5h3v14H8zm5 0h3v14h-3z"/>',
+  refresh:'<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+  edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+  chevron:'<path d="m9 18 6-6-6-6"/>',
+  logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>'
+};
+
+function icon(n, cl=''){ return `<svg class="${cl}" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVG_PATHS[n]||SVG_PATHS.spark}</svg>`; }
+function escapeHTML(s){ return String(s??'').replace(/[&<>"']/g, x => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x])); }
+
+/* ========== STATE ========== */
+let users = {};
+try { users = JSON.parse(localStorage.getItem(USERS_KEY) || '{}') || {}; } catch(_){ users = {}; }
+let session = null;
+try { session = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null'); } catch(_){ session = null; }
+
+let routeId = null, stage = 0, breathInterval = null, breathTick = 0, loginMode = 'user';
+const app = document.getElementById('app');
+
+function saveUsers(){ try{ localStorage.setItem(USERS_KEY, JSON.stringify(users)); }catch(_){ } }
+function saveSession(){ try{ if(session) sessionStorage.setItem(SESSION_KEY, JSON.stringify(session)); else sessionStorage.removeItem(SESSION_KEY); }catch(_){ } }
+
+function uid(){ return 'u_' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+function getProgress(userId){
+  if(!users[userId]) return {};
+  return users[userId].progress || {};
+}
+
+function state(courseId){
+  if(!session || session.role !== 'user') return emptyState();
+  const p = getProgress(session.id);
+  if(!p[courseId]) p[courseId] = emptyState();
+  return p[courseId];
+}
+
+function emptyState(){
+  return { opened:[], scenarioSolved:false, reflection:'', quizAnswers:[null,null,null,null,null], score:null, passed:false, attempts:0, name:'', company:'' };
+}
+
+function save(){
+  if(!session || session.role !== 'user') return;
+  if(!users[session.id]) return;
+  users[session.id].progress = users[session.id].progress || {};
+  users[session.id].lastActive = new Date().toISOString();
+  saveUsers();
+}
+
+function moduleById(id){ return COURSES.find(c => c.id === id); }
+
+function currentProgress(c){
+  const s = state(c.id);
+  let n = 0;
+  if(s.opened && s.opened.length >= 3) n = 1;
+  if(s.scenarioSolved) n = 2;
+  if(s.reflection && s.reflection.trim().length >= 18) n = 3;
+  if(s.passed) n = 4;
+  return n;
+}
+
+function unlocked(c){
+  const done = currentProgress(c);
+  return [true, done>=1, done>=2, done>=3, done>=4];
+}
+
+/* ========== AUTH ========== */
+function doLoginUser(name, email, company){
+  name = (name||'').trim();
+  email = (email||'').trim().toLowerCase();
+  company = (company||'').trim();
+  if(name.length < 3) return { ok:false, msg:'Escribe tu nombre completo (mínimo 3 caracteres).' };
+  if(!email.includes('@') || email.length < 6) return { ok:false, msg:'Ingresa un correo válido.' };
+  if(company.length < 2) return { ok:false, msg:'Indica el nombre de la empresa.' };
+
+  let found = Object.values(users).find(u => u.email === email && u.role === 'user');
+  if(found){
+    found.name = name;
+    found.company = company;
+    found.lastActive = new Date().toISOString();
+  } else {
+    const id = uid();
+    found = { id, name, email, company, role:'user', progress:{}, created:new Date().toISOString(), lastActive:new Date().toISOString() };
+    users[id] = found;
+  }
+  saveUsers();
+  session = { id: found.id, role:'user', name: found.name, email: found.email, company: found.company };
+  saveSession();
+  return { ok:true };
+}
+
+function doLoginAdmin(email, pass){
+  email = (email||'').trim().toLowerCase();
+  if(email === ADMIN_EMAIL && pass === ADMIN_PASS){
+    session = { id:'admin', role:'admin', name:'Administradora', email: ADMIN_EMAIL };
+    saveSession();
+    return { ok:true };
+  }
+  return { ok:false, msg:'Correo o contraseña incorrectos.' };
+}
+
+function logout(){
+  session = null;
+  saveSession();
+  routeId = null;
+  stage = 0;
+  render();
+}
+
+/* ========== RENDER ========== */
+function header(){
+  const isAdmin = session && session.role === 'admin';
+  const isUser = session && session.role === 'user';
+  return `<header class="topbar"><div class="topbar-inner">
+    <div class="brand-set">
+      <a class="brand-mark" href="#" data-action="home"><span class="brand-nexo">REHAVID NEXO<small>APRENDIZAJE QUE NOS CONECTA</small></span></a>
+    </div>
+    <div class="navlinks">
+      ${isUser ? `<button data-action="routes">Rutas</button><button data-action="how">Cómo funciona</button>` : ''}
+      ${isAdmin ? `<button data-action="admin-home">Panel</button>` : ''}
+      ${session ? `<div class="user-chip"><span class="role">${isAdmin?'ADMIN':'USUARIO'}</span>${escapeHTML(session.name.split(' ')[0])}</div><button class="btn sm secondary" data-action="logout">${icon('logout')} Salir</button>` : ''}
+    </div>
+  </div></header>`;
+}
+
+function footer(){
+  return `<footer class="footer"><span>© REHAVID NEXO · Formación para la convivencia y el bienestar.</span><span>Certificado de participación y evaluación · Seguimiento centralizado.</span></footer>`;
+}
+
+function loginView(){
+  return `${header()}
+  <div class="login-wrap">
+    <div class="login-card">
+      <h1>Ingresa a NEXO</h1>
+      <p class="lead">Elige tu perfil. Los avances de cada colaborador quedan registrados para el seguimiento centralizado.</p>
+      <div class="tabs">
+        <button class="${loginMode==='user'?'active':''}" data-action="tab-user">Colaborador</button>
+        <button class="${loginMode==='admin'?'active':''}" data-action="tab-admin">Administrador</button>
+      </div>
+      <div id="login-error" class="error-msg"></div>
+      ${loginMode==='user' ? `
+        <label class="field"><span>Nombre completo</span><input id="login-name" placeholder="Ej. María López" maxlength="80" autocomplete="name"></label>
+        <label class="field"><span>Correo electrónico</span><input id="login-email" type="email" placeholder="maria@empresa.com" maxlength="80" autocomplete="email"></label>
+        <label class="field"><span>Empresa</span><input id="login-company" placeholder="Nombre de la empresa" maxlength="80"></label>
+        <div class="login-actions"><button class="btn" data-action="login-user" style="width:100%">Entrar a mis rutas</button></div>
+        <p class="login-hint">Si ya ingresaste antes con el mismo correo, se recuperará tu progreso en este navegador.</p>
+      ` : `
+        <label class="field"><span>Correo administrador</span><input id="admin-email" type="email" placeholder="Correo institucional" autocomplete="username"></label>
+        <label class="field"><span>Contraseña</span><input id="admin-pass" type="password" placeholder="Contraseña" autocomplete="current-password"></label>
+        <div class="login-actions"><button class="btn" data-action="login-admin" style="width:100%">Entrar al panel</button></div>
+        <p class="login-hint">Acceso restringido al equipo de administración.</p>
+      `}
+    </div>
+  </div>`;
+}
+
+function adminView(filter=''){
+  const list = Object.values(users).filter(u => u.role==='user');
+  const q = (filter||'').toLowerCase();
+  const filtered = q ? list.filter(u => (u.name+u.email+u.company).toLowerCase().includes(q)) : list;
+
+  const total = list.length;
+  let approved = 0, inProg = 0, notStart = 0;
+  list.forEach(u => {
+    const prog = u.progress || {};
+    let done = 0, started = 0;
+    COURSES.forEach(c => {
+      const s = prog[c.id] || {};
+      if(s.passed) done++;
+      else if((s.opened&&s.opened.length) || s.scenarioSolved || (s.reflection&&s.reflection.length>5) || (s.quizAnswers&&s.quizAnswers.some(x=>x!==null))) started++;
+    });
+    if(done === COURSES.length) approved++;
+    else if(done > 0 || started > 0) inProg++;
+    else notStart++;
+  });
+
+  return `${header()}
+  <main class="page">
+    <div class="admin-header">
+      <div>
+        <div class="eyebrow" style="color:var(--purple)">PANEL DE SEGUIMIENTO</div>
+        <h1>Avance de colaboradores</h1>
+        <p class="muted" style="margin:6px 0 0;font-size:13px">Vista centralizada del progreso por ruta y fase.</p>
+      </div>
+      <button class="btn secondary sm" data-action="export-csv">${icon('download')} Exportar CSV</button>
+    </div>
+    <div class="admin-stats">
+      <div class="stat-card"><b>${total}</b><span>Colaboradores registrados</span></div>
+      <div class="stat-card"><b>${approved}</b><span>Rutas completas aprobadas</span></div>
+      <div class="stat-card"><b>${inProg}</b><span>En progreso</span></div>
+      <div class="stat-card"><b>${notStart}</b><span>Sin iniciar</span></div>
+    </div>
+    <div class="search-row">
+      <input id="admin-search" placeholder="Buscar por nombre, correo o empresa…" value="${escapeHTML(filter)}" data-action="admin-search">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Colaborador</th>
+            <th>Empresa</th>
+            <th>Progreso por ruta</th>
+            <th>Última actividad</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          ${filtered.length === 0 ? `<tr><td colspan="5" style="text-align:center;padding:32px;color:#8a91a4">No hay registros${q?' con ese filtro':''}.</td></tr>` :
+            filtered.map(u => {
+              const prog = u.progress || {};
+              const dots = COURSES.map(c => {
+                const s = prog[c.id] || {};
+                if(s.passed) return '<i class="passed" title="'+escapeHTML(c.short)+': Aprobado"></i>';
+                const n = (s.opened&&s.opened.length>=3?1:0) + (s.scenarioSolved?1:0) + ((s.reflection&&s.reflection.length>=18)?1:0);
+                if(n>0 || (s.opened&&s.opened.length)) return '<i class="done" title="'+escapeHTML(c.short)+': En progreso"></i>';
+                return '<i title="'+escapeHTML(c.short)+': Sin iniciar"></i>';
+              }).join('');
+              const last = u.lastActive ? new Date(u.lastActive).toLocaleString('es-CO',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}) : '—';
+              return `<tr>
+                <td><b>${escapeHTML(u.name)}</b><div class="user-detail">${escapeHTML(u.email)}</div></td>
+                <td>${escapeHTML(u.company||'—')}</td>
+                <td><div class="progress-mini">${dots}</div></td>
+                <td style="font-size:12px;color:#6a7589">${last}</td>
+                <td><button class="btn sm secondary" data-action="view-user" data-id="${u.id}">Ver detalle</button></td>
+              </tr>`;
+            }).join('')}
+        </tbody>
+      </table>
+    </div>
+    ${footer()}
+  </main>`;
+}
+
+function userDetailView(userId){
+  const u = users[userId];
+  if(!u) return adminView();
+  const prog = u.progress || {};
+  return `${header()}
+  <main class="page">
+    <div class="crumb"><button data-action="admin-home">Panel</button>${icon('chevron')}<span>${escapeHTML(u.name)}</span></div>
+    <div class="admin-header">
+      <div>
+        <div class="eyebrow" style="color:var(--purple)">DETALLE DE COLABORADOR</div>
+        <h1>${escapeHTML(u.name)}</h1>
+        <p class="muted" style="margin:6px 0 0;font-size:13px">${escapeHTML(u.email)} · ${escapeHTML(u.company||'Sin empresa')}</p>
+      </div>
+    </div>
+    <div class="route-grid">
+      ${COURSES.map(c => {
+        const s = prog[c.id] || emptyState();
+        const n = currentProgressFromState(s);
+        const status = s.passed ? '<span class="badge ok">Aprobado '+ (s.score||0) +'%</span>' : n > 0 ? '<span class="badge prog">Etapa '+n+'/4</span>' : '<span class="badge none">Sin iniciar</span>';
+        return `<article class="route-card" style="--accent:${c.accent}">
+          <div class="card-main">
+            <div class="card-visual">${icon(c.icon)}</div>
+            <div>
+              <div class="card-no" style="color:${c.accent};font-size:11px;font-weight:900;margin-bottom:6px">RUTA ${c.num}</div>
+              <h3>${escapeHTML(c.title)}</h3>
+              <p>${escapeHTML(c.desc)}</p>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="card-meta">${status}</div>
+            <span style="font-size:11px;color:#7a8499">${s.attempts ? s.attempts+' intento(s)' : ''}</span>
+          </div>
+        </article>`;
+      }).join('')}
+    </div>
+    ${footer()}
+  </main>`;
+}
+
+function currentProgressFromState(s){
+  let n = 0;
+  if(s.opened && s.opened.length >= 3) n = 1;
+  if(s.scenarioSolved) n = 2;
+  if(s.reflection && s.reflection.trim().length >= 18) n = 3;
+  if(s.passed) n = 4;
+  return n;
+}
+
+function home(){
+  const doneCount = COURSES.filter(c => state(c.id).passed).length;
+  return `${header()}
+  <main class="page">
+    <section class="hero">
+      <div>
+        <div style="font-size:11px;letter-spacing:2px;font-weight:900;color:#b3f7d4;margin-bottom:14px">EXPERIENCIA DIGITAL · REHAVID NEXO</div>
+        <h1>Aprendizaje que<br><span>nos conecta</span></h1>
+        <p>Cuatro rutas cortas para fortalecer comunicación, autorregulación, colaboración y autocuidado. Tu avance queda registrado para el seguimiento de tu organización.</p>
+        <button class="btn green" data-action="routes">Ver mis rutas ${icon('arrow')}</button>
+      </div>
+      <div style="text-align:center;opacity:.9">
+        <div style="font-size:48px;font-weight:900;letter-spacing:-2px">${doneCount}/4</div>
+        <div style="font-size:13px;opacity:.85">rutas aprobadas</div>
+      </div>
+    </section>
+    <div class="section-heading" id="rutas">
+      <div><div class="eyebrow" style="color:var(--purple)">TUS RUTAS</div><h2>Elige por dónde empezar</h2></div>
+      <p class="muted">Cada ruta tiene 4 etapas: descubre, decide, aplica y evalúa. Apruebas con 80 % o más.</p>
+    </div>
+    <div class="route-grid">
+      ${COURSES.map(c => {
+        const s = state(c.id);
+        const n = currentProgress(c);
+        const label = s.passed ? 'Ver certificado' : n ? 'Continuar' : 'Iniciar ruta';
+        return `<article class="route-card" style="--accent:${c.accent};--accent2:${c.accent2}">
+          <div class="card-main">
+            <div class="card-visual">${icon(c.icon)}</div>
+            <div>
+              ${s.passed ? '<span class="completion">Aprobado</span>' : ''}
+              <div style="color:${c.accent};font-size:11px;font-weight:900;margin:6px 0 4px">RUTA ${c.num}</div>
+              <h3>${escapeHTML(c.title)}</h3>
+              <p>${escapeHTML(c.desc)}</p>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="card-meta"><span>${icon('clock')} ${escapeHTML(c.duration)}</span><span>${icon('flag')} ${n}/4 etapas</span></div>
+            <button class="route-open" data-action="open" data-id="${c.id}">${label} ${icon('arrow')}</button>
+          </div>
+        </article>`;
+      }).join('')}
+    </div>
+    <div id="como" style="margin-top:36px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 28px">
+      <h3 style="margin:0 0 14px;font-size:17px;color:#0B5F92">Cómo funciona el seguimiento</h3>
+      <p style="font-size:13px;line-height:1.7;color:#536279;margin:0">Cada vez que avanzas en una etapa, el progreso se guarda en este navegador asociado a tu correo. La administradora puede ver el estado de todos los colaboradores (sin iniciar, en progreso o aprobado) sin necesidad de que envíen certificados uno a uno.</p>
+    </div>
+    ${footer()}
+  </main>`;
+}
+
+/* Module stages */
+const LABELS = ['Descubre','Toma decisiones','Aplica','Evalúate','Certificado'];
+const S_ICONS = ['book','flag','edit','check-circle','award'];
+
+function moduleHeader(c){
+  return `<div class="crumb"><button data-action="home">Inicio</button>${icon('chevron')}<span>Módulo ${c.num}</span></div>
+  <section class="module-head" style="--accent:${c.accent}"><div>
+    <div class="eyebrow" style="color:#e4f9ee">RUTA ${c.num} / ${escapeHTML(c.category)}</div>
+    <h1>${escapeHTML(c.title)}</h1>
+    <p style="color:#e9e7fd;font-size:13px;max-width:620px;margin:0">${escapeHTML(c.desc)}</p>
+  </div><div style="width:90px;height:90px;border:1px solid #ffffff3c;border-radius:22px;display:flex;align-items:center;justify-content:center;background:#ffffff14">${icon(c.icon)}</div></section>`;
+}
+
+function sidebar(c){
+  const u = unlocked(c), completed = currentProgress(c);
+  return `<aside class="sidebar"><div class="side-label">TU RECORRIDO</div>
+  ${LABELS.map((l,i) => `<button class="flowstep ${stage===i?'current':''} ${i<completed?'done':''}" data-action="stage" data-n="${i}" ${u[i]?'':'disabled'}>
+    <span class="step-circle">${i<completed?icon('check'):i+1}</span><span>${l}</span></button>`).join('')}
+  <div class="side-pbar"><b style="width:${Math.round(completed/4*100)}%"></b></div>
+  <div style="display:flex;justify-content:space-between;color:#7d8599;font-size:11px;font-weight:750"><span>${completed} de 4 etapas</span><span>${Math.round(completed/4*100)} %</span></div>
+  <div style="font-size:11px;line-height:1.55;color:#8991a1;border-top:1px solid var(--line);margin-top:16px;padding-top:12px">${icon('info')} El avance se asocia a tu correo y es visible para el administrador.</div></aside>`;
+}
+
+function stageWrapper(c, body){
+  return `<main class="page" style="--accent:${c.accent};--accent2:${c.accent2}">${moduleHeader(c)}<div class="module-layout">${sidebar(c)}<section class="mission">${body}</section></div>${footer()}</main>`;
+}
+
+function subline(n, subtitle){ return `<div style="display:flex;align-items:center;gap:8px;color:var(--accent);font-size:11px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase">${icon(S_ICONS[n])} MISIÓN ${n+1} · ${subtitle}</div>`; }
+
+function discover(c){
+  const s = state(c.id);
+  return `${subline(0,'APRENDE')}<h2>${escapeHTML(c.lessonTitle)}</h2>
+  <p class="intro">${escapeHTML(c.lessonIntro)} Selecciona cada tarjeta para descubrir una idea aplicable.</p>
+  <div class="concept-grid">${c.lessons.map((it,i) => {
+    const opened = s.opened.includes(i);
+    return `<button class="concept ${opened?'seen':''}" data-action="concept" data-n="${i}">
+      <span style="color:var(--accent);font-size:11px;font-weight:900">0${i+1} · ${escapeHTML(it.label)}</span>
+      <h3>${escapeHTML(it.title)}</h3>
+      <p>${opened?escapeHTML(it.text):'Toca para revelar el concepto y una recomendación práctica.'}</p>
+      ${opened?`<span style="color:#177351;font-size:11px;font-weight:700;margin-top:auto;padding-top:10px">${icon('check')} ${escapeHTML(it.try)}</span>`:`<span style="color:var(--accent);font-size:11px;font-weight:800;margin-top:auto;padding-top:10px">${icon('spark')} Descubrir concepto</span>`}
+    </button>`;
+  }).join('')}</div>
+  <div class="info-strip">${icon('info')} <span>${s.opened.length===3?'Has revisado los tres movimientos. Ya puedes avanzar.':`Has descubierto ${s.opened.length} de 3 conceptos.`}</span></div>
+  ${c.id==='ira'?`<div style="background:#f0f7fc;border:1px solid #d6e8f2;border-radius:14px;padding:14px;display:flex;gap:14px;align-items:center;margin-top:14px">
+    <div id="breath-circle" style="height:52px;width:52px;border-radius:100%;display:grid;place-items:center;background:linear-gradient(145deg,#0F78B7,#18A0D7);color:#fff;font-weight:850;font-size:10px;text-align:center">PAUSA</div>
+    <div><b style="font-size:12px">Ejercicio opcional: respiración guiada</b><p style="font-size:11px;color:#647087;margin:4px 0 8px">Inhala 4 s · Exhala 6 s. Detente si sientes incomodidad.</p>
+    <button data-action="breath" id="breath-button" style="font-size:11px;background:#fff;border:1px solid #d6e8f2;border-radius:8px;color:#0B5F92;font-weight:800;padding:7px 10px">${icon('play')} Iniciar guía</button>
+    <span id="breath-status" style="font-size:11px;font-weight:850;color:#0B5F92;margin-left:8px"></span></div></div>`:''}
+  <div class="mission-actions"><span style="font-size:11px;color:#7b869c;font-weight:750">Misión 1 de 3</span>
+  <button class="btn" data-action="stage" data-n="1" ${s.opened.length===3?'':'disabled'}>Siguiente misión ${icon('arrow')}</button></div>`;
+}
+
+function scenario(c){
+  const s = state(c.id), pick = s.lastChoice;
+  return `${subline(1,'ELIGE CÓMO RESPONDER')}<h2>Las decisiones también enseñan.</h2>
+  <p class="intro">Lee la situación y elige la respuesta que mejor protege el respeto y la solución del problema.</p>
+  <div class="case-card"><span>${escapeHTML(c.scenario.eyebrow)}</span><p>${escapeHTML(c.scenario.context)}</p></div>
+  <h3 style="font-size:16px;margin:18px 0 10px">${escapeHTML(c.scenario.question)}</h3>
+  <div class="choice-list">${c.scenario.choices.map((ch,i) => `<button class="choice ${pick===i?'selected '+(ch.correct?'correct':'wrong'):''}" data-action="choose" data-n="${i}" ${s.scenarioSolved?'disabled':''}>
+    <span class="choice-bubble">${String.fromCharCode(65+i)}</span><span style="font-size:13px;line-height:1.55;font-weight:650">${escapeHTML(ch.text)}</span></button>`).join('')}</div>
+  ${Number.isInteger(pick)?`<div class="feedback ${c.scenario.choices[pick].correct?'good':''}"><strong>${c.scenario.choices[pick].correct?'Bien decidido.':'Revisa esta alternativa.'}</strong> ${escapeHTML(c.scenario.choices[pick].feedback)} ${s.scenarioSolved?escapeHTML(c.scenario.takeaway):'Prueba otra respuesta para avanzar.'}</div>`:''}
+  <div class="mission-actions"><button class="btn secondary" data-action="stage" data-n="0">${icon('back')} Volver</button>
+  <button class="btn" data-action="stage" data-n="2" ${s.scenarioSolved?'':'disabled'}>Aplicarlo a mi día a día ${icon('arrow')}</button></div>`;
+}
+
+function reflect(c){
+  const s = state(c.id), value = s.reflection || '';
+  return `${subline(2,'CONVIERTE EN ACCIÓN')}<h2>${escapeHTML(c.reflection.title)}</h2>
+  <p class="intro">Lo aprendido cobra sentido cuando lo llevas a una decisión concreta. Esta respuesta es personal.</p>
+  <div class="case-card"><span>DESAFÍO PERSONAL</span><p>${escapeHTML(c.reflection.prompt)}</p></div>
+  <div style="background:#f4f6fa;border-radius:12px;padding:14px 16px;font-size:12px;color:#57647a;margin:16px 0"><b style="color:#3e386f">Una idea para empezar:</b> ${escapeHTML(c.reflection.example)}</div>
+  <label style="display:block;font-weight:800;font-size:13px;margin:18px 0 8px" for="reflection-input">Tu compromiso de acción</label>
+  <textarea class="reflection" id="reflection-input" maxlength="650" placeholder="${escapeHTML(c.reflection.placeholder)}">${escapeHTML(value)}</textarea>
+  <div style="display:flex;justify-content:space-between;color:#828ca0;font-size:11px;margin-top:6px"><span>Mínimo 18 caracteres.</span><strong id="reflection-count">${value.trim().length}/18</strong></div>
+  <div class="mission-actions"><button class="btn secondary" data-action="stage" data-n="1">${icon('back')} Volver</button>
+  <button class="btn" id="reflection-next" data-action="save-reflection" ${value.trim().length>=18?'':'disabled'}>Ir a la evaluación ${icon('arrow')}</button></div>`;
+}
+
+function quiz(c){
+  const s = state(c.id), graded = s.score !== null, passed = s.passed;
+  return `${subline(3,'COMPRUEBA LO APRENDIDO')}<h2>Tu reto de conocimiento</h2>
+  <p class="intro">Cinco preguntas. Apruebas con 4 de 5 (80 %). Puedes repetir si lo necesitas.</p>
+  ${graded?`<div class="quiz-result ${passed?'passed':''}"><div class="result-big">${s.score}%</div><div><h3 style="margin:0 0 4px;font-size:15px">${passed?'¡Aprobaste la ruta!':'Aún puedes fortalecer tu aprendizaje.'}</h3>
+  <p style="font-size:12px;color:#566378;margin:0">${passed?'Ya puedes generar tu certificado.':`Obtuviste ${Math.round(s.score/20)} de 5 correctas. Revisa y vuelve a intentarlo.`}</p></div></div>`:''}
+  <div class="quiz-list">${c.quiz.map((q,i) => `<div class="quiz-item"><h3><span style="color:var(--accent);font-size:11px;font-weight:900">${String(i+1).padStart(2,'0')} / 05</span> ${escapeHTML(q.q)}</h3>
+  <div class="quiz-options">${q.options.map((opt,j) => {
+    const selected = s.quizAnswers[i]===j;
+    const kind = graded&&j===q.correct?'correct':graded&&selected&&j!==q.correct?'incorrect':selected?'selected':'';
+    return `<button class="quiz-opt ${kind}" data-action="answer" data-qi="${i}" data-choice="${j}" ${graded?'disabled':''}><span class="radio-dot"></span>${escapeHTML(opt)}</button>`;
+  }).join('')}</div>
+  ${graded?`<div style="margin-top:10px;background:#f6f8fb;padding:10px;border-radius:9px;font-size:11px;color:#5f687e">${icon('info')} ${escapeHTML(q.why)}</div>`:''}</div>`).join('')}</div>
+  <div class="mission-actions"><button class="btn secondary" data-action="stage" data-n="2">${icon('back')} Repasar</button>
+  ${graded? (passed?`<button class="btn green" data-action="stage" data-n="4">Ver mi certificado ${icon('award')}</button>`:`<button class="btn" data-action="retry">${icon('refresh')} Repetir evaluación</button>`) :
+  `<button class="btn" data-action="submit-quiz" ${s.quizAnswers.every(Number.isInteger)?'':'disabled'} id="quiz-submit">Calificar mis respuestas ${icon('arrow')}</button>`}</div>`;
+}
+
+function certificate(c){
+  const s = state(c.id);
+  return `<div class="completed-banner">${icon('check-circle')} <div><b>¡Ruta aprobada!</b><small style="display:block;font-size:11px;color:#5c796d;margin-top:3px">Resultado: ${s.score}% · ${s.attempts||1} intento(s) · Mínimo 80%.</small></div></div>
+  ${subline(4,'RECONOCE TU APRENDIZAJE')}<h2>Un logro que lleva tu nombre.</h2>
+  <p class="intro">Ingresa tu nombre y empresa para generar el certificado PDF. Los datos no se envían a ningún servidor.</p>
+  <div class="score-pills"><span>${icon('award')} ${s.score}% obtenido</span><span>${icon('check-circle')} 5 preguntas</span><span>${icon('download')} PDF individual</span></div>
+  <div class="certgrid">
+    <div class="certificate-display"><canvas id="cert-canvas" width="1600" height="1131" aria-label="Vista previa del certificado"></canvas></div>
+    <div class="cert-side">
+      <h3 style="font-size:17px;margin:0 0 8px">Personaliza tu certificado</h3>
+      <p style="font-size:12px;color:#6d758a;margin:0 0 14px">Solo se usa para generar el documento en tu dispositivo.</p>
+      <label class="field"><span>Nombre y apellidos</span><input id="cert-name" maxlength="80" placeholder="Nombre completo" value="${escapeHTML(s.name||session?.name||'')}"></label>
+      <label class="field"><span>Empresa</span><input id="cert-company" maxlength="80" placeholder="Empresa" value="${escapeHTML(s.company||session?.company||'')}"></label>
+      <button class="btn" data-action="download" id="download-cert" style="width:100%;margin-top:8px" ${(s.name||session?.name||'').trim().length>=3&&(s.company||session?.company||'').trim().length>=2?'':'disabled'}>${icon('download')} Descargar certificado PDF</button>
+      <p style="margin-top:12px;font-size:10px;line-height:1.6;color:#8a91a4">Documento generado localmente. Reconoce participación y aprobación de esta actividad formativa digital.</p>
+    </div>
+  </div>
+  <div class="mission-actions"><button class="btn secondary" data-action="stage" data-n="3">${icon('back')} Revisar evaluación</button>
+  <button class="btn ghost" data-action="home">Ver mis módulos ${icon('arrow')}</button></div>`;
+}
+
+function goHome(){ routeId=null; stage=0; location.hash='inicio'; render(); }
+function goCourse(id){ routeId=id; stage=0; const c=moduleById(id); if(c){ const u=unlocked(c); stage = state(c.id).passed ? 4 : Math.max(0, u.slice(0,4).filter(Boolean).length-1); } location.hash='ruta-'+id; render(); }
+function goStage(n){ if(!routeId) return; const c=moduleById(routeId); if(!c||!unlocked(c)[n]) return; stage=n; render(); }
+
+function render(scroll=true){
+  if(!app) return;
+  if(!session){ app.innerHTML = loginView(); return; }
+  if(session.role === 'admin'){
+    if(routeId === 'user-detail' && stage){ app.innerHTML = userDetailView(stage); }
+    else app.innerHTML = adminView(window._adminFilter||'');
+    return;
+  }
+  const c = routeId ? moduleById(routeId) : null;
+  if(c && stage>0 && !unlocked(c)[stage]) stage=0;
+  app.innerHTML = c ? stageWrapper(c, [discover,scenario,reflect,quiz,certificate][stage](c)) : home();
+  if(c && stage===4) requestAnimationFrame(() => drawCertificate(c));
+  if(scroll) window.scrollTo({top:0, behavior:'instant'});
+}
+
+/* Certificate drawing */
+function drawCertificate(c){
+  const canvas = document.getElementById('cert-canvas');
+  if(!canvas) return;
+  const s = state(c.id);
+  const ctx = canvas.getContext('2d');
+  const W=1600, H=1131;
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#117AB4'; ctx.fillRect(0,0,W,28);
+  ctx.fillStyle='#18A0D7'; ctx.fillRect(0,28,W,7);
+  ctx.strokeStyle='#d7e6ef'; ctx.lineWidth=3; ctx.strokeRect(40,60,1520,1000);
+  ctx.fillStyle='#117AB4'; ctx.font='900 20px Segoe UI, Arial'; ctx.textAlign='center';
+  ctx.fillText('REHAVID NEXO  ·  EXPERIENCIAS QUE NOS CONECTAN', 800, 160);
+  ctx.fillStyle='#17324a'; ctx.font='800 52px Segoe UI, Arial';
+  ctx.fillText('CERTIFICADO DE PARTICIPACIÓN', 800, 260);
+  ctx.font='500 24px Segoe UI, Arial'; ctx.fillStyle='#66718b';
+  ctx.fillText('Y APROBACIÓN DE ACTIVIDAD FORMATIVA DIGITAL', 800, 305);
+  ctx.font='400 22px Segoe UI, Arial'; ctx.fillStyle='#536077';
+  ctx.fillText('Se reconoce la participación de', 800, 390);
+  const name = (s.name || session?.name || 'NOMBRE DEL PARTICIPANTE').trim().toLocaleUpperCase('es');
+  ctx.font='800 48px Segoe UI, Arial'; ctx.fillStyle='#0B5F92';
+  ctx.fillText(name, 800, 460);
+  ctx.font='500 22px Segoe UI, Arial'; ctx.fillStyle='#69748b';
+  ctx.fillText('de la empresa ' + (s.company || session?.company || 'EMPRESA').trim(), 800, 510);
+  ctx.fillText('completó y aprobó la ruta de aprendizaje', 800, 555);
+  ctx.font='800 34px Segoe UI, Arial'; ctx.fillStyle='#1d2342';
+  ctx.fillText(c.title, 800, 620);
+  ctx.fillStyle='#0E6DA6'; ctx.font='800 22px Segoe UI, Arial';
+  ctx.fillText(`EVALUACIÓN APROBADA · ${s.score} %`, 800, 720);
+  const datestr = new Date().toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'});
+  ctx.fillStyle='#546177'; ctx.font='500 18px Segoe UI, Arial';
+  ctx.fillText('Fecha: ' + datestr + '    ·    Mínimo aprobatorio: 80 %', 800, 790);
+  ctx.fillStyle='#9196a5'; ctx.font='400 15px Segoe UI, Arial';
+  ctx.fillText('Este certificado reconoce participación y aprobación; no certifica competencias laborales.', 800, 850);
+}
+
+function jpegBytesFromCanvas(canvas){
+  const data = atob(canvas.toDataURL('image/jpeg',0.92).split(',')[1]);
+  const out = new Uint8Array(data.length);
+  for(let i=0;i<data.length;i++) out[i]=data.charCodeAt(i);
+  return out;
+}
+
+function makePdfFromJpeg(jpeg,w,h){
+  const enc = new TextEncoder();
+  let chunks=[], off=0, positions=[0];
+  function append(bytes){ if(typeof bytes==='string') bytes=enc.encode(bytes); chunks.push(bytes); off+=bytes.length; }
+  function obj(n,body){ positions[n]=off; append(`${n} 0 obj\n`); append(body); append('\nendobj\n'); }
+  append('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2,'<< /Type /Pages /Count 1 /Kids [3 0 R] >>');
+  obj(3,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`);
+  positions[4]=off; append('4 0 obj\n');
+  append(`<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`);
+  append(jpeg); append('\nendstream\nendobj\n');
+  const command='q\n842 0 0 595 0 0 cm\n/Im0 Do\nQ\n';
+  obj(5,`<< /Length ${enc.encode(command).length} >>\nstream\n${command}endstream`);
+  const xref=off; append('xref\n0 6\n0000000000 65535 f \n');
+  for(let i=1;i<=5;i++) append(String(positions[i]).padStart(10,'0')+' 00000 n \n');
+  append(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  return new Blob(chunks,{type:'application/pdf'});
+}
+
+async function downloadCert(){
+  const c = moduleById(routeId);
+  if(!c || !state(c.id).passed) return;
+  const s = state(c.id);
+  const name = (document.getElementById('cert-name')?.value||'').trim();
+  const company = (document.getElementById('cert-company')?.value||'').trim();
+  if(name.length<3 || company.length<2){ alert('Completa nombre y empresa.'); return; }
+  s.name=name; s.company=company; save();
+  drawCertificate(c);
+  const canvas = document.getElementById('cert-canvas');
+  if(!canvas) return;
+  const blob = makePdfFromJpeg(jpegBytesFromCanvas(canvas), canvas.width, canvas.height);
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href=url;
+  a.download = `REHAVID_NEXO_${c.num}_${name.replace(/\s+/g,'_').slice(0,30)}.pdf`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 8000);
+}
+
+function startBreathing(){
+  const circle=document.getElementById('breath-circle'), button=document.getElementById('breath-button'), label=document.getElementById('breath-status');
+  if(!circle||!button) return;
+  if(breathInterval){ clearInterval(breathInterval); breathInterval=null; circle.textContent='PAUSA'; button.innerHTML=icon('play')+' Iniciar guía'; if(label) label.textContent=''; return; }
+  breathTick=0;
+  button.innerHTML=icon('pause')+' Detener';
+  const tick=()=>{ const n=breathTick%10; circle.textContent=n<4?'INHALA':'EXHALA'; if(label) label.textContent=n<4?`Inhala · ${4-n}s`:`Exhala · ${10-n}s`; breathTick++; };
+  tick(); breathInterval=setInterval(tick,1000);
+}
+
+function exportCSV(){
+  const rows = [['Nombre','Correo','Empresa','Ruta','Estado','Puntaje','Intentos','Última actividad']];
+  Object.values(users).filter(u=>u.role==='user').forEach(u => {
+    COURSES.forEach(c => {
+      const s = (u.progress||{})[c.id] || {};
+      const status = s.passed ? 'Aprobado' : ((s.opened&&s.opened.length)||s.scenarioSolved||s.reflection) ? 'En progreso' : 'Sin iniciar';
+      rows.push([u.name, u.email, u.company||'', c.title, status, s.score??'', s.attempts??'', u.lastActive||'']);
+    });
+  });
+  const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob(['\ufeff'+csv], {type:'text/csv;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href=url; a.download='REHAVID_NEXO_seguimiento.csv'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(url), 5000);
+}
+
+/* Events */
+app.addEventListener('input', e => {
+  if(e.target.id==='reflection-input'){
+    const v = e.target.value||'';
+    const s = state(routeId);
+    s.reflection = v; save();
+    const span = document.getElementById('reflection-count'), btn = document.getElementById('reflection-next');
+    if(span) span.textContent = v.trim().length+'/18';
+    if(btn) btn.disabled = v.trim().length < 18;
+  }
+  if(e.target.id==='cert-name' || e.target.id==='cert-company'){
+    const s = state(routeId);
+    s.name = document.getElementById('cert-name')?.value||'';
+    s.company = document.getElementById('cert-company')?.value||'';
+    save();
+    const btn = document.getElementById('download-cert');
+    if(btn) btn.disabled = s.name.trim().length<3 || s.company.trim().length<2;
+    drawCertificate(moduleById(routeId));
+  }
+  if(e.target.id==='admin-search'){
+    window._adminFilter = e.target.value;
+  }
+});
+
+app.addEventListener('click', async e => {
+  const b = e.target.closest('[data-action]');
+  if(!b || b.disabled) return;
+  const a = b.dataset.action;
+
+  if(a==='tab-user'){ loginMode='user'; render(false); return; }
+  if(a==='tab-admin'){ loginMode='admin'; render(false); return; }
+  if(a==='login-user'){
+    const name = document.getElementById('login-name')?.value;
+    const email = document.getElementById('login-email')?.value;
+    const company = document.getElementById('login-company')?.value;
+    const res = doLoginUser(name, email, company);
+    const err = document.getElementById('login-error');
+    if(!res.ok){ if(err){ err.textContent=res.msg; err.classList.add('show'); } return; }
+    render(); return;
+  }
+  if(a==='login-admin'){
+    const email = document.getElementById('admin-email')?.value;
+    const pass = document.getElementById('admin-pass')?.value;
+    const res = doLoginAdmin(email, pass);
+    const err = document.getElementById('login-error');
+    if(!res.ok){ if(err){ err.textContent=res.msg; err.classList.add('show'); } return; }
+    render(); return;
+  }
+  if(a==='logout'){ logout(); return; }
+  if(a==='admin-home'){ routeId=null; stage=0; render(); return; }
+  if(a==='view-user'){ routeId='user-detail'; stage=b.dataset.id; render(); return; }
+  if(a==='export-csv'){ exportCSV(); return; }
+  if(a==='home'){ goHome(); return; }
+  if(a==='routes'){ if(routeId) goHome(); requestAnimationFrame(()=>document.getElementById('rutas')?.scrollIntoView({behavior:'smooth'})); return; }
+  if(a==='how'){ if(routeId) goHome(); requestAnimationFrame(()=>document.getElementById('como')?.scrollIntoView({behavior:'smooth'})); return; }
+  if(a==='open'){ goCourse(b.dataset.id); return; }
+  if(a==='stage'){ goStage(Number(b.dataset.n)); return; }
+  if(a==='concept' && routeId){
+    const s = state(routeId); const n = Number(b.dataset.n);
+    if(!s.opened.includes(n)) s.opened.push(n); save(); render(false); return;
+  }
+  if(a==='choose' && routeId){
+    const s = state(routeId); const n = Number(b.dataset.n); const c = moduleById(routeId);
+    s.lastChoice = n; if(c.scenario.choices[n].correct) s.scenarioSolved = true; save(); render(false); return;
+  }
+  if(a==='save-reflection' && routeId){
+    const v = document.getElementById('reflection-input')?.value.trim()||'';
+    if(v.length<18) return; state(routeId).reflection = v; save(); goStage(3); return;
+  }
+  if(a==='answer' && routeId){
+    const s = state(routeId); if(s.score!==null) return;
+    if(!s.quizAnswers || s.quizAnswers.length!==5) s.quizAnswers=[null,null,null,null,null];
+    s.quizAnswers[Number(b.dataset.qi)] = Number(b.dataset.choice); save(); render(false); return;
+  }
+  if(a==='submit-quiz' && routeId){
+    const s = state(routeId); const c = moduleById(routeId);
+    if(!s.quizAnswers.every(Number.isInteger)) return;
+    const correct = c.quiz.filter((q,i)=>s.quizAnswers[i]===q.correct).length;
+    s.score = correct*20; s.passed = s.score>=80; s.attempts=(s.attempts||0)+1; save();
+    if(s.passed){ stage=4; render(true); } else render(true); return;
+  }
+  if(a==='retry' && routeId){
+    const s = state(routeId); s.quizAnswers=[null,null,null,null,null]; s.score=null; s.passed=false; save(); render(false); return;
+  }
+  if(a==='download'){ await downloadCert(); return; }
+  if(a==='breath'){ startBreathing(); return; }
+});
+
+/* Init */
+(function init(){
+  if(session && session.role==='user' && !users[session.id]){ session=null; saveSession(); }
+  render(false);
+})();
+</script>
+</body>
+</html>
